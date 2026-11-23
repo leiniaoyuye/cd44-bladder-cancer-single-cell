@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.venv/
+.Rhistory
+.RData
+.Renviron
+.env
+.env.*
+/data/
+/figures_rebuilt/
+/reconstruction_rebuilt/
+/results/GSE135337_QC_recomputed_from_raw.csv
+*.rds
+*.RDS
+*.h5ad

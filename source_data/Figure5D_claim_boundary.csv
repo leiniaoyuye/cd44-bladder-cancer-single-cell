@@ -1,0 +1,9 @@
+"x","y","label","sub","fill"
+1,1,"Recurrent macrophage
+compartment programme","scRNA/snRNA + bulk","#0072B2"
+2,1,"Macrophage-internal
+biological axis","TREM2 / APOE-C1Q;
+CD44 is held out","#D55E00"
+3,1,"Experimental tests
+required","Spatial localisation, CD44-blocking
+HA uptake and perturbation","#777777"

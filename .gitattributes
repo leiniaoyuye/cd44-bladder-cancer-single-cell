@@ -1,0 +1,2 @@
+# Preserve the exact source data bytes recorded in MANIFEST.csv.
+/source_data/*.csv -text

@@ -1,0 +1,196 @@
+Discovery dimensions: 21865x652 
+Discovery annotation: orig.ident | nCount_RNA | nFeature_RNA | sample_id | patient_id | tissue | stage | age | sex | doublet_score | percent.mt | RNA_snn_res.0.3 | RNA_snn_res.0.5 | RNA_snn_res.0.8 | seurat_clusters | T_NK_score1 | B_score1 | Myeloid_score1 | Epithelial_score1 | Endothelial_score1 | Fibroblast_score1 | Mast_score1 | myeloid_core_positive_count | epithelial_core_positive_count | myeloid_candidate | myeloid_lineage_gate | macrophage_call | discovery_state 
+
+GSE135337pseudobulk groups (threshold=5)
+   patient         group            sample cell
+1       P1    Macrophage    P1__Macrophage   17
+2       P1 Other myeloid P1__Other myeloid    5
+3       P2    Macrophage    P2__Macrophage    3
+4       P2 Other myeloid P2__Other myeloid   24
+5       P3    Macrophage    P3__Macrophage   36
+6       P3 Other myeloid P3__Other myeloid   33
+7       P4    Macrophage    P4__Macrophage    2
+8       P4 Other myeloid P4__Other myeloid    8
+9       P5    Macrophage    P5__Macrophage  155
+10      P5 Other myeloid P5__Other myeloid   42
+11      P6    Macrophage    P6__Macrophage   26
+12      P6 Other myeloid P6__Other myeloid   10
+13      P7    Macrophage    P7__Macrophage   30
+14      P7 Other myeloid P7__Other myeloid   53
+Eligible patients: P1, P3, P5, P6, P7 
+
+GSE135337_discoveryeligible samples:10 retained genes:3348
+               
+                P1 P3 P5 P6 P7
+  Other myeloid  1  1  1  1  1
+  Macrophage     1  1  1  1  1
+Discovery max abs diff logFC = 1.598721e-14 
+Discovery max abs diff logCPM = 4.973799e-14 
+Discovery max abs diff F = 3.631939e-11 
+Discovery max abs diff PValue = 1.355194e-11 
+Discovery max abs diff FDR = 3.625211e-12 
+Discovery table row counts recomputed/source: 3348 3348 
+Top 30 after only documented broad exclusions: APOC1, C3, OLFML3, A2M, CTSD, GAL3ST4, HTRA1, MS4A4A, CTSL, FOLR2, FCGR3A, RP11-480C22.1, PLA2G7, CX3CR1, GPR34, PSAP, CTSB, HSPA1A, SLCO2B1, GYPC, FCGR2A, MAFB, LAPTM5, MS4A7, LAIR1, LGMN, HMOX1, RNASE6, C3AR1, GIMAP4 
+Matches locked exported membership (set equality): TRUE 
+Matched programme members: 30 /30
+First differences (candidate/source):
+$candidate_only
+character(0)
+
+$source_only
+character(0)
+
+
+Replication dimensions: 37458x6022 
+
+GSE222315pseudobulk groups (threshold=20)
+   patient         group            sample cell
+1       p1    Macrophage    p1__Macrophage  313
+2       p1 Other myeloid p1__Other myeloid  307
+3       p2    Macrophage    p2__Macrophage  234
+4       p2 Other myeloid p2__Other myeloid   93
+5       p3    Macrophage    p3__Macrophage  530
+6       p3 Other myeloid p3__Other myeloid 1049
+7       p4    Macrophage    p4__Macrophage  252
+8       p4 Other myeloid p4__Other myeloid  440
+9       p5    Macrophage    p5__Macrophage  230
+10      p5 Other myeloid p5__Other myeloid  216
+11      p6    Macrophage    p6__Macrophage   42
+12      p6 Other myeloid p6__Other myeloid   73
+13      p7    Macrophage    p7__Macrophage  104
+14      p7 Other myeloid p7__Other myeloid   35
+15      p8    Macrophage    p8__Macrophage 1410
+16      p8 Other myeloid p8__Other myeloid  408
+17      p9    Macrophage    p9__Macrophage  186
+18      p9 Other myeloid p9__Other myeloid  100
+Eligible patients: p1, p2, p3, p4, p5, p6, p7, p8, p9 
+
+GSE222315_replicationeligible samples:18 retained genes:11262
+               
+                p1 p2 p3 p4 p5 p6 p7 p8 p9
+  Other myeloid  1  1  1  1  1  1  1  1  1
+  Macrophage     1  1  1  1  1  1  1  1  1
+Replication locked genes matched: 29 /30; available in counts: 29 /30
+Replication locked max abs diff logFC = 1.665335e-14 
+Replication locked max abs diff FDR = 2.308043e-12 
+
+  |                                                                            
+  |                                                                      |   0%
+  |                                                                            
+  |======================================================================| 100%
+
+            pathway         pval         padj   log2err        ES      NES
+             <char>        <num>        <num>     <num>     <num>    <num>
+1: Locked_programme 4.019918e-05 4.019918e-05 0.5573322 0.7416262 2.060142
+    size
+   <int>
+1:    29
+                                                                                                                                          leadingEdge
+                                                                                                                                               <char>
+1: APOC1;A2M;OLFML3;FOLR2;CTSD;LGMN;GAL3ST4;HTRA1;SLCO2B1;CTSL;GPR34;MS4A4A;GYPC;CTSB;PLA2G7;MS4A7;FCGR2A;PSAP;LAIR1;C3AR1;FCGR3A;LAPTM5;HMOX1;RNASE6
+Replicate per-cell mean-expression score max difference vs stored: 1.110223e-15 
+
+GSE135337internal-axis patients eligible:P1, P3, P5, P6, P7
+   patient_id axis_group programme_score
+1          P1  Axis-high      0.40451917
+2          P3  Axis-high      0.38392375
+3          P5  Axis-high      0.15270849
+4          P6  Axis-high      0.23968609
+5          P7  Axis-high      0.17844050
+6          P1   Axis-low     -0.15468968
+7          P3   Axis-low     -0.10818488
+8          P5   Axis-low     -0.07560930
+9          P6   Axis-low      0.01124253
+10         P7   Axis-low     -0.06177672
+    
+     Axis-high Axis-low
+  P1         5       12
+  P3         9       27
+  P5        39      116
+  P6         7       19
+  P7         8       22
+
+GSE222315internal-axis patients eligible:p1, p2, p3, p4, p5, p6, p7, p8, p9
+   patient_id axis_group programme_score
+1          p1  Axis-high      0.29075576
+2          p2  Axis-high      0.22869798
+3          p3  Axis-high      0.32673957
+4          p4  Axis-high      0.18164348
+5          p5  Axis-high      0.49383568
+6          p6  Axis-high      0.54938627
+7          p7  Axis-high      0.11156053
+8          p8  Axis-high      0.21965448
+9          p9  Axis-high      0.44030016
+10         p1   Axis-low     -0.05810313
+11         p2   Axis-low     -0.07748473
+12         p3   Axis-low     -0.10630193
+13         p4   Axis-low      0.05935093
+14         p5   Axis-low     -0.25284510
+15         p6   Axis-low     -0.22553029
+16         p7   Axis-low     -0.09730934
+17         p8   Axis-low     -0.05559352
+18         p9   Axis-low     -0.13750786
+    
+     Axis-high Axis-low
+  p1        79      234
+  p2        59      175
+  p3       133      397
+  p4        63      189
+  p5        58      172
+  p6        11       31
+  p7        26       78
+  p8       353     1057
+  p9        47      139
+Internal-axis patient score rows matched:28/28 max abs difference=4.440892e-16
+Internal-axis continuous correlation rows matched:28/28 max abs rho difference=4.440892e-16
+Internal-axis threshold sensitivity rows matched: 12 / 12  maximum differences: n_patients 0.000000e+00; median_paired_delta 3.907985e-14; wilcoxon_V 0.000000e+00; p_value 4.996004e-16; p_adj_BH_across_thresholds 4.996004e-16 
+
+GSE135337internal-axis edgeR: patients=5 genes=1956 threshold=5
+           
+            P1 P3 P5 P6 P7
+  Axis-low   1  1  1  1  1
+  Axis-high  1  1  1  1  1
+
+GSE222315internal-axis edgeR: patients=8 genes=8911 threshold=20
+           
+            p1 p2 p3 p4 p5 p7 p8 p9
+  Axis-low   1  1  1  1  1  1  1  1
+  Axis-high  1  1  1  1  1  1  1  1
+
+  |                                                                            
+  |                                                                      |   0%
+  |                                                                            
+  |======================================================================| 100%
+
+            pathway         pval         padj   log2err        ES     NES  size
+             <char>        <num>        <num>     <num>     <num>   <num> <int>
+1: Locked_programme 7.373318e-09 7.373318e-09 0.7614608 0.7753907 2.48271    30
+                                                                                                                     leadingEdge
+                                                                                                                          <char>
+1: APOC1;A2M;LGMN;CTSD;FCGR3A;FOLR2;PLA2G7;GYPC;MS4A4A;OLFML3;CTSL;MS4A7;GPR34;PSAP;GAL3ST4;GIMAP4;HTRA1;LAIR1;HMOX1;RNASE6;CTSB
+
+  |                                                                            
+  |                                                                      |   0%
+  |                                                                            
+  |======================================================================| 100%
+
+            pathway         pval         padj   log2err        ES      NES
+             <char>        <num>        <num>     <num>     <num>    <num>
+1: Locked_programme 0.0001113053 0.0001113053 0.5384341 0.6718818 2.323759
+    size
+   <int>
+1:    29
+                                                                                                                 leadingEdge
+                                                                                                                      <char>
+1: APOC1;PLA2G7;LGMN;CTSB;OLFML3;CTSL;CTSD;A2M;PSAP;GAL3ST4;MS4A4A;LAPTM5;FCGR3A;FCGR2A;MS4A7;HMOX1;C3AR1;RNASE6;GPR34;LAIR1
+
+Recomputed enrichment summary (fgseaMultilevel; fixed seed 20261028)
+                                 analysis      NES      p_value
+    GSE222315 macrophage vs other-myeloid 2.060142 4.019918e-05
+ GSE135337 internal axis-high vs axis-low 2.482710 7.373318e-09
+ GSE222315 internal axis-high vs axis-low 2.323759 1.113053e-04
+ adjusted_p_value genes_in_set
+     4.019918e-05           29
+     7.373318e-09           30
+     1.113053e-04           29
+Outputs: [local output directory]

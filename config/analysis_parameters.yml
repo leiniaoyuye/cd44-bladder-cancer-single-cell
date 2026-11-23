@@ -1,0 +1,10 @@
+project: CD44_TREM2_BLCA
+analysis_date: 2026-08-24
+reported_r_version: '4.5.1'
+random_seed: 20260727
+cohorts:
+  discovery: GSE135337
+  replication: GSE222315
+  auxiliary: GSE169379
+  bulk: TCGA-BLCA
+archive_scope: manuscript-linked Source Data verification

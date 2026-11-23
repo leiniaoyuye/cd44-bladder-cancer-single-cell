@@ -1,0 +1,19 @@
+"patient_id","state","signature_score"
+"p1","Macrophage",1.21935420760841
+"p1","Other myeloid",0.697775286400476
+"p2","Macrophage",0.98657095297517
+"p2","Other myeloid",0.627722994989512
+"p3","Macrophage",1.05701132194998
+"p3","Other myeloid",0.758433486407246
+"p4","Macrophage",1.53503624831177
+"p4","Other myeloid",0.999518618075999
+"p5","Macrophage",0.713291821894138
+"p5","Other myeloid",0.670190823577582
+"p6","Macrophage",0.761320495341802
+"p6","Other myeloid",0.474155229900002
+"p7","Macrophage",0.552757775801901
+"p7","Other myeloid",0.269844437409784
+"p8","Macrophage",1.23183356613863
+"p8","Other myeloid",0.771699310984804
+"p9","Macrophage",0.865062408849303
+"p9","Other myeloid",0.433947148204826

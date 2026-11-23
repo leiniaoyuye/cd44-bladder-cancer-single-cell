@@ -1,0 +1,22 @@
+check	observed	expected	passed
+QC final-cell arithmetic	True	True	True
+GSE135337 retained cells	40788	40788	True
+GSE222315 retained cells	69951	69951	True
+Discovery edgeR rows	3348	3348	True
+Discovery upregulated genes at FDR<0.05	306	306	True
+Discovery downregulated genes at FDR<0.05	316	316	True
+Replication eligible patients	9	9	True
+Replication all paired differences positive	9	9	True
+Replication Wilcoxon P	0.009152	0.0092	True
+GSE135337 internal-axis eligible patients	5	5	True
+GSE135337 internal-axis positive differences	5	5	True
+GSE222315 internal-axis eligible patients	9	9	True
+GSE222315 internal-axis positive differences	9	9	True
+CD44 tissue column retained	True	True	True
+GSE135337 tumour-only cells	35044	35044	True
+GSE135337 Epithelial cells	34306	34306	True
+GSE135337 Macrophage cells	269	269	True
+GSE222315 tumour-only cells	69951	69951	True
+GSE222315 Epithelial cells	28329	28329	True
+GSE222315 Macrophage cells	3301	3301	True
+P4 tumour macrophages	2	2	True

@@ -1,0 +1,9 @@
+Item,Description
+Data source,Corrected tumour-only FigureS7A patient summaries and macrophage-internal FigureS6A programme pairs.
+Unit of inference,Patient/sample; cells were not treated as independent observations.
+Tissue handling,GSE135337 BC4 tumour and BCN adjacent samples share patient ID P4; tissue is retained separately and only Tumor is used in tumour analyses.
+CD44-positive definition,A cell was CD44-detected when log-normalised expression was greater than zero.
+Primary paired eligibility,At least five tumour epithelial cells and five tumour macrophages per patient; sensitivity thresholds were 20 and 50 cells in each group.
+Correlation test,Spearman correlation across eligible tumour-only paired patients; two-sided exact patient-label permutation.
+Multiplicity,The three exploratory correlations are BH-adjusted within cohort; the table retains exact P values and adjusted FDR.
+Scope,"Epithelial annotations are not independently validated malignant labels. RNA does not establish surface CD44, HA-LNP uptake, selectivity, or CD44 dependence."

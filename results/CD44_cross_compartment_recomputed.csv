@@ -1,0 +1,7 @@
+cohort,comparison,n_patients,patients,spearman_rho,exact_two_sided_permutation_p,BH_FDR,multiplicity_adjusted
+GSE135337,epithelial_vs_macrophage_cd44_positive_fraction,5,P1;P3;P5;P6;P7,-0.6000000000000001,0.35,0.5249999999999999,True
+GSE135337,epithelial_vs_macrophage_cd44_mean_all,5,P1;P3;P5;P6;P7,-0.9,0.08333333333333333,0.25,True
+GSE135337,epithelial_CD44_fraction_vs_macrophage_programme_difference,5,P1;P3;P5;P6;P7,0.0,1.0,1.0,True
+GSE222315,epithelial_vs_macrophage_cd44_positive_fraction,9,p1;p2;p3;p4;p5;p6;p7;p8;p9,0.033333333333333326,0.9483906525573192,0.9483906525573192,True
+GSE222315,epithelial_vs_macrophage_cd44_mean_all,9,p1;p2;p3;p4;p5;p6;p7;p8;p9,0.5166666666666666,0.16180004409171075,0.48540013227513223,True
+GSE222315,epithelial_CD44_fraction_vs_macrophage_programme_difference,9,p1;p2;p3;p4;p5;p6;p7;p8;p9,-0.3166666666666666,0.41008046737213405,0.615120701058201,True

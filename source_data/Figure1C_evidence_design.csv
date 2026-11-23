@@ -1,0 +1,6 @@
+"item","value"
+"State definition","Macrophage compartment, not one cluster"
+"Replication test","Locked 30-gene programme"
+"Held-out genes","CD44, TREM2, APOE/C1Q"
+"Inference unit","Patient/sample"
+"Claim boundary","Transcriptomic association"

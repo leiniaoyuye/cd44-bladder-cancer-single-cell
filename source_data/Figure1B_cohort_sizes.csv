@@ -1,0 +1,5 @@
+"cohort","analysed_units","retained_compartment","patients_or_samples"
+"GSE135337",40788,"652 myeloid cells; 293 macrophages","7 tumours + 1 normal"
+"GSE222315",69951,"6,022 myeloid cells","9 tumours"
+"GSE169379",67988,"1,765 myeloid nuclei","25 tumours"
+"TCGA-BLCA",407,"407 primary tumours","407 tumours"

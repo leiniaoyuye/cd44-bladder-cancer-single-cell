@@ -1,0 +1,5 @@
+"model","term","n","events","hazard_ratio","conf_low_95","conf_high_95","p_value","label"
+"Univariable exploratory OS","discovery_signature_score",403,177,1.08600014553639,0.880239357749193,1.33985864835767,0.441437271314987,"Programme: univariable"
+"Age- and stage-adjusted exploratory OS","discovery_signature_score",401,176,0.988726388797346,0.801096027528678,1.2203029828022,0.915902595865557,"Programme: age/stage adjusted"
+"Age- and stage-adjusted exploratory OS","age",401,176,1.02919032637533,1.0135977308082,1.04502278932687,0.000220799700624408,"Age"
+"Age- and stage-adjusted exploratory OS","stage_advanced",401,176,2.12831107955335,1.4620717789871,3.09814341296408,8.05383968766144e-05,"Advanced stage"

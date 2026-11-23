@@ -1,0 +1,3 @@
+cohort	path_relative_to_retained_cache	role
+GSE135337	GSE135337/GSE135337_v4_final_myeloid_state.rds	Discovery pseudobulk and within-macrophage analysis
+GSE222315	GSE222315/GSE222315_v4_final_validated_myeloid_state.rds	Replication pseudobulk and within-macrophage analysis

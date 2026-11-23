@@ -1,0 +1,29 @@
+"cohort","patient_id","outcome","rho"
+"GSE135337","P1","Held-out CD44",-0.229307216613438
+"GSE135337","P1","Locked compartment programme",0.784313725490196
+"GSE135337","P3","Held-out CD44",-0.0790498582456157
+"GSE135337","P3","Locked compartment programme",0.68005148005148
+"GSE135337","P5","Held-out CD44",-0.0771276183270367
+"GSE135337","P5","Locked compartment programme",0.437381972865844
+"GSE135337","P6","Held-out CD44",-0.0855689936027193
+"GSE135337","P6","Locked compartment programme",0.59042735042735
+"GSE135337","P7","Held-out CD44",-0.146806264851432
+"GSE135337","P7","Locked compartment programme",0.598665183537264
+"GSE222315","p1","Held-out CD44",0.0663820835942742
+"GSE222315","p1","Locked compartment programme",0.689039204166074
+"GSE222315","p2","Held-out CD44",0.0299620297090489
+"GSE222315","p2","Locked compartment programme",0.58024166123252
+"GSE222315","p3","Held-out CD44",0.1473006396629
+"GSE222315","p3","Locked compartment programme",0.70583614757293
+"GSE222315","p4","Held-out CD44",-0.0135841557218417
+"GSE222315","p4","Locked compartment programme",0.417710935279241
+"GSE222315","p5","Held-out CD44",0.278443583706381
+"GSE222315","p5","Locked compartment programme",0.741476820072337
+"GSE222315","p6","Held-out CD44",-0.0953598079216085
+"GSE222315","p6","Locked compartment programme",0.677294785842948
+"GSE222315","p7","Held-out CD44",-0.00794971652578345
+"GSE222315","p7","Locked compartment programme",0.625871936787471
+"GSE222315","p8","Held-out CD44",-0.0160034969811443
+"GSE222315","p8","Locked compartment programme",0.517906821722257
+"GSE222315","p9","Held-out CD44",-0.101506349194292
+"GSE222315","p9","Locked compartment programme",0.773937178580229

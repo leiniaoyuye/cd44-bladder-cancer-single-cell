@@ -1,0 +1,12 @@
+source(file.path(dirname(sub("^--file=", "", commandArgs(trailingOnly = FALSE)[grepl("^--file=", commandArgs(trailingOnly = FALSE))])), "_helpers.R"))
+
+edge <- read_source("Figure3A_GSE135337_pseudobulk_edgeR.csv")
+locked <- read_source("Figure3B_locked_signature_effects.csv")
+required <- c("gene", "logFC", "logCPM", "F", "PValue", "FDR")
+assert_true(all(required %in% names(edge)), "Discovery edgeR export is incomplete")
+assert_true(nrow(edge) == 3348L, "Discovery edgeR export should contain 3348 genes")
+assert_true(sum(edge$FDR < 0.05 & edge$logFC > 0) == 306L, "Upregulated FDR count differs from 306")
+assert_true(sum(edge$FDR < 0.05 & edge$logFC < 0) == 316L, "Downregulated FDR count differs from 316")
+assert_true(nrow(locked) == 30L && all(locked$gene %in% edge$gene), "Locked programme membership failed")
+assert_true(all(locked$FDR < 0.05 & locked$logFC > 0.5), "A locked gene fails the stated discovery threshold")
+print(data.frame(total_genes = nrow(edge), up_FDR05 = 306L, down_FDR05 = 316L, locked_genes = nrow(locked)))

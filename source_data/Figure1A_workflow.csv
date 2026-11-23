@@ -1,0 +1,10 @@
+"x","y","cohort","role","detail"
+1,1,"GSE135337","Discovery","scRNA-seq
+patient-level pseudobulk"
+2,1,"GSE222315","Independent
+replication","scRNA-seq
+locked 30-gene programme"
+3,1,"GSE169379","Auxiliary sensitivity","snRNA-seq
+dropout-aware"
+4,1,"TCGA-BLCA","Bulk association","primary tumours
+non-circular validation"

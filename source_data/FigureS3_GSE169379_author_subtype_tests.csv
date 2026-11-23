@@ -1,0 +1,5 @@
+"metric","comparison","n_patients","median_inflam_macrophage","median_mhcii_macrophage","median_paired_delta","wilcoxon_V","p_value","p_adj_BH"
+"Discovery signature score","Inflam_Macrophage vs MHCII_Macrophage (author annotations)",7,0.280124286212224,0.102734643130686,0.164812606684602,28,0.0224942712224497,0.0720633724364671
+"CD44-positive nuclei (%)","Inflam_Macrophage vs MHCII_Macrophage (author annotations)",7,64.0776699029126,53.8461538461538,4.10596026490066,20,0.352542137499713,0.371093369522698
+"TREM2-positive nuclei (%)","Inflam_Macrophage vs MHCII_Macrophage (author annotations)",7,2.1505376344086,0,2.1505376344086,21,0.0360316862182336,0.0720633724364671
+"APOE-C1Q held-out expression","Inflam_Macrophage vs MHCII_Macrophage (author annotations)",7,0,0,0,3,0.371093369522698,0.371093369522698

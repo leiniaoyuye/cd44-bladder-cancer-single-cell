@@ -1,0 +1,28 @@
+file,description
+Figure1A_workflow.csv,Study workflow
+Figure1B_cohort_sizes.csv,Cohort sizes
+Figure1C_evidence_design.csv,Evidence design safeguards
+Figure2A_GSE135337_UMAP.csv,Discovery UMAP points
+Figure2B_GSE135337_marker_dotplot.csv,Discovery marker dotplot
+Figure2C_GSE135337_patient_summary.csv,Discovery patient summary
+Figure3A_GSE135337_pseudobulk_edgeR.csv,Discovery pseudobulk differential expression
+Figure3B_locked_signature_effects.csv,Locked 30-gene programme effects
+Figure3C_GSE135337_hallmark_fgsea.csv,Discovery Hallmark enrichment
+Figure4A_GSE222315_UMAP.csv,Replication UMAP points
+Figure4B_GSE222315_patient_paired_signature.csv,Replication paired scores
+Figure4C_GSE222315_heldout_marker_rates.csv,Replication held-out marker rates
+Figure4D_GSE222315_cluster_scores.csv,Replication cluster scores
+Figure5A_TCGA_heldout_correlations.csv,TCGA held-out correlations
+FigureS1_sample_QC.csv,Sample-level QC
+FigureS2_cross_cohort_hallmark.csv,Cross-cohort Hallmark results
+FigureS3_GSE169379_author_subtype_pairs.csv,Auxiliary subtype pairs
+FigureS4_TCGA_compartment_correlations.csv,TCGA sensitivity correlations
+FigureS4_TCGA_exploratory_cox.csv,Exploratory Cox models
+FigureS5_locked_signature_cross_cohort_effects.csv,Cross-cohort programme effects
+FigureS6A_internal_programme_patient_pairs.csv,Internal axis paired scores
+FigureS6B_internal_continuous_correlations.csv,Internal axis correlations
+FigureS6C_internal_threshold_sensitivity.csv,Threshold sensitivity
+FigureS6D_internal_candidate_effects.csv,Internal candidate effects
+FigureS7A_patient_lineage_CD44_summary.csv,Lineage CD44 patient summaries
+FigureS7B_cell_lineage_CD44_summary.csv,Cell-lineage summaries
+FigureS7C_macrophage_vs_lineage_CD44_tests.csv,Macrophage-versus-lineage tests
