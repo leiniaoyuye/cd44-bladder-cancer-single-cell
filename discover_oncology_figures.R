@@ -49,8 +49,36 @@ s3p<-rd("FigureS3_GSE169379_author_subtype_pairs.csv")%>%select(patient_id,subty
 p5b<-ggplot(s3p,aes(subtype,score,group=patient_id))+geom_line(colour="#C7CFD4",linewidth=.45)+geom_point(aes(colour=subtype),size=1.8)+scale_colour_manual(values=pal[c("Inflammatory macrophage","MHC-II macrophage")],guide="none")+labs(title=NULL,subtitle=NULL,x=NULL,y="Programme score")+th(8)+theme(axis.text.x=element_text(angle=12,hjust=1))
 cox<-rd("FigureS4_TCGA_exploratory_cox.csv")%>%filter(term=="discovery_signature_score")%>%mutate(term=factor(if_else(grepl("Univariable",model),"Unadjusted","Age + stage adjusted"),levels=c("Unadjusted","Age + stage adjusted")))
 p5c<-ggplot(cox,aes(hazard_ratio,term))+geom_vline(xintercept=1,linetype=2,colour="#88939A",linewidth=.35)+geom_errorbarh(aes(xmin=conf_low_95,xmax=conf_high_95),height=.15,colour="#315B7D",linewidth=.7)+geom_point(size=2.85,colour="#B45A3C")+labs(title=NULL,x="Hazard ratio (95% CI)",y=NULL)+th(8)
-bd<-tibble(y=c(1,.76,.54,.32,.1,-.12,-.34),label=c("Supported by transcriptomics","Patient-recurrent macrophage programme","Association with TREM2/APOE-C1Q axis","Not established in this study","Malignant epithelial identity","Cell-surface CD44 or cell interaction","Receptor-mediated uptake or causality"),group=c("pos","pos","pos","neg","neg","neg","neg"))
-p5d<-ggplot(bd,aes(1,y,label=label,fill=group))+geom_label(hjust=0,size=2.85,family="Arial",colour="#263238",label.size=.2,label.padding=unit(.16,"lines"))+scale_fill_manual(values=c(pos="#E7F0F1",neg="#F4ECE8"),guide="none")+scale_x_continuous(limits=c(.9,3.2),breaks=NULL)+scale_y_continuous(limits=c(-.55,1.2),breaks=NULL)+labs(title=NULL,x=NULL,y=NULL)+theme_void(base_family="Arial")+th(8)+theme(axis.line=element_blank(),axis.ticks=element_blank(),axis.text=element_blank())
+claim_group <- function(top, bottom, heading, labels, fill, accent) {
+  rows <- seq(top - 18, by = -9, length.out = length(labels))
+  list(
+    annotate("rect", xmin = 2, xmax = 98, ymin = bottom, ymax = top, fill = fill),
+    annotate("segment", x = 2, xend = 2, y = bottom, yend = top,
+             colour = accent, linewidth = 0.85),
+    annotate("text", x = 7, y = top - 7, label = heading, hjust = 0,
+             family = "Arial", fontface = "bold", size = 3.3, colour = accent),
+    annotate("point", x = 8, y = rows, size = 1.2, colour = accent),
+    annotate("text", x = 12, y = rows, label = labels, hjust = 0,
+             family = "Arial", size = 2.95, colour = "#263238")
+  )
+}
+p5d <- ggplot() +
+  claim_group(
+    96, 59, "Supported by transcriptomic data",
+    c("Cross-cohort programme replication",
+      "Association with the TREM2/APOE-C1Q axis"),
+    "#EDF5F5", "#006A7D"
+  ) +
+  claim_group(
+    53, 7, "Questions for further validation",
+    c("Malignant identity of epithelial cells",
+      "Surface CD44 or cell interactions",
+      "Receptor-dependent uptake or causality"),
+    "#F4F5F6", "#516069"
+  ) +
+  coord_cartesian(xlim = c(0, 100), ylim = c(0, 100), expand = FALSE) +
+  theme_void(base_family = "Arial") +
+  theme(plot.margin = margin(4, 5, 4, 5))
 savefig((p5a|p5b)/(p5c|p5d)+plot_layout(heights=c(.9,1.1),widths=c(1,1.15))+plot_annotation(tag_levels="a")&tagth,"Fig6",183,175)
 
 # Fig S1: sample-level QC.

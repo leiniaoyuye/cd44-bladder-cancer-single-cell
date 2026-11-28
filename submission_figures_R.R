@@ -15,7 +15,7 @@ savefig<-function(p,n,w,h){
  svglite::svglite(paste0(f,'.svg'),width=w/25.4,height=h/25.4);print(p);dev.off()
  cairo_pdf(paste0(f,'.pdf'),width=w/25.4,height=h/25.4,family='Arial');print(p);dev.off()
  ragg::agg_tiff(paste0(f,'.tiff'),width=w,height=h,units='mm',res=600,compression='lzw',background='white');print(p);dev.off()
- ragg::agg_png(paste0(f,'_preview.png'),width=w,height=h,units='mm',res=180,background='white');print(p);dev.off()
+ ragg::agg_png(paste0(f,'_preview.png'),width=w,height=h,units='mm',res=if (n == 'Fig1') 240 else 180,background='white');print(p);dev.off()
 }
 base_theme<-theme_classic(base_size=9,base_family='Arial')+
  theme(axis.text=element_text(size=8,colour=ink),axis.title=element_text(size=8.5,colour=ink),
@@ -25,30 +25,122 @@ base_theme<-theme_classic(base_size=9,base_family='Arial')+
        plot.margin=margin(7,7,7,7))
 tags<-theme(plot.tag=element_text(size=11,face='bold',family='Arial',colour=ink),plot.tag.position=c(0,1),plot.tag.location='plot')
 
-# Study design: descriptive schematic; no statistical quantities are inferred.
-p<-ggplot()+coord_cartesian(xlim=c(0,1),ylim=c(0,1),expand=FALSE,clip='off')+theme_void(base_family='Arial')+theme(plot.margin=margin(5,6,5,6))
-box<-function(p,x,y,w,h,head,body,fill='#EEF3F6',border=blue){
- p+annotate('rect',xmin=x,xmax=x+w,ymin=y,ymax=y+h,fill=fill,colour=border,linewidth=.45)+
-   annotate('text',x=x+.015,y=y+h-.025,label=head,hjust=0,vjust=1,size=3.15,fontface='bold',family='Arial',colour=border)+
-   annotate('text',x=x+.015,y=y+h-.075,label=body,hjust=0,vjust=1,size=3.0,lineheight=1.2,family='Arial',colour=ink)
+# Study design and dataset roles.
+palette <- c(
+  ink = "#263238",
+  muted = "#66757D",
+  pale = "#F2F5F6",
+  line = "#C8D1D5",
+  macrophage = "#007C91",
+  warm = "#B45A3C",
+  blue = "#315B7D",
+  grey = "#747F87"
+)
+
+box_layer <- function(data, fill, border) {
+  list(
+    geom_rect(
+      data = data,
+      aes(xmin = xmin, xmax = xmax, ymin = ymin, ymax = ymax),
+      inherit.aes = FALSE,
+      fill = fill,
+      colour = border,
+      linewidth = 0.45
+    ),
+    geom_text(
+      data = data,
+      aes(x = xmin + 1.4, y = ymax - 2.6, label = heading),
+      inherit.aes = FALSE,
+      hjust = 0,
+      vjust = 1,
+      family = "Arial",
+      fontface = "bold",
+      size = 3.2,
+      colour = border
+    ),
+    geom_text(
+      data = data,
+      aes(x = xmin + 1.4, y = ymax - 7.5, label = body),
+      inherit.aes = FALSE,
+      hjust = 0,
+      vjust = 1,
+      family = "Arial",
+      lineheight = 1.12,
+      size = 2.8,
+      colour = palette[["ink"]]
+    )
+  )
 }
-p<-box(p,.01,.765,.475,.225,'GSE135337  Discovery scRNA-seq',
- '7 tumours and 1 adjacent sample\n35,044 tumour cells; 5,744 adjacent cells\n652 myeloid cells; 293 macrophages\nTumour and adjacent tissue kept separate')
-p<-box(p,.515,.765,.475,.225,'GSE222315  Replication scRNA-seq',
- '9 tumours; 69,951 cells\n6,022 myeloid cells; 3,301 macrophages\nIndependent lineage annotation\nDiscovery programme applied unchanged')
-p<-p+annotate('segment',x=.2475,xend=.2475,y=.752,yend=.698,linewidth=.5,colour=grey,arrow=grid::arrow(length=unit(1.7,'mm'),type='closed'))+
- annotate('segment',x=.7525,xend=.7525,y=.752,yend=.698,linewidth=.5,colour=grey,arrow=grid::arrow(length=unit(1.7,'mm'),type='closed'))
-p<-box(p,.01,.385,.475,.3,'a  Macrophage programme',
- 'Discovery-derived 30-gene compartment set\nPatient-level replication across 9 patients\nWithin-macrophage TREM2/APOE-C1Q axis\nProgramme excludes axis and gating genes\nPatient summaries and paired pseudobulk',fill='#EEF5F5',border='#007C91')
-p<-box(p,.515,.385,.475,.3,'b  Complementary CD44 analysis',
- 'Tumour-tissue epithelial cells and macrophages\nRNA detection fraction and mean expression\nPaired patients: 5 discovery; 9 replication\nOther lineages and cell-count sensitivities\nEpithelial malignancy not independently tested',fill='#F7F0EA',border=orange)
-p<-p+annotate('text',x=.01,y=.34,label='Auxiliary assessment of the macrophage programme',hjust=0,size=3.15,fontface='bold',family='Arial',colour=ink)
-p<-box(p,.01,.10,.475,.205,'GSE169379  Auxiliary snRNA-seq',
- '25 MIBC patients; 67,988 nuclei\n1,765 author-annotated myeloid nuclei\nSubtype comparisons; low TREM2 capture',fill='#F5F5F5',border=grey)
-p<-box(p,.515,.10,.475,.205,'TCGA-BLCA  Bulk association',
- '407 primary tumours\nRaw and broad-myeloid-adjusted associations\nExploratory overall-survival analysis',fill='#F5F5F5',border=grey)
-p<-p+annotate('text',x=.5,y=.04,label='RNA evidence does not establish surface CD44, receptor-dependent uptake or cell selectivity.',hjust=.5,size=2.85,family='Arial',colour=ink)
-savefig(p,'Fig1',183,158)
+
+cohort_boxes <- tibble(
+  xmin = c(3, 52), xmax = c(48, 97), ymin = 76, ymax = 96,
+  heading = c("GSE135337  |  Discovery", "GSE222315  |  Independent replication"),
+  body = c(
+    "7 tumour samples and 1 adjacent sample\n35,044 tumour cells",
+    "9 tumour samples  |  69,951 cells\n6,022 myeloid cells  |  3,301 macrophages"
+  )
+)
+main_boxes <- tibble(
+  xmin = c(3, 53), xmax = c(47, 97), ymin = 49, ymax = 68,
+  heading = c("Define the macrophage programme", "Test the locked programme"),
+  body = c(
+    "30 genes selected in the discovery cohort\nPatient-level pseudobulk comparison",
+    "Same 30 genes in the independent cohort\nPaired comparison across 9 patients"
+  )
+)
+branch_boxes <- tibble(
+  xmin = c(3, 53), xmax = c(47, 97), ymin = 24, ymax = 41,
+  heading = c("Within-macrophage analysis", "Complementary CD44 analysis"),
+  body = c(
+    "TREM2/APOE-C1Q axis in both cohorts\nPatient-level programme comparisons",
+    "Epithelial cells and macrophages in both cohorts\nPatient-paired CD44 RNA summaries"
+  )
+)
+context_boxes <- tibble(
+  xmin = c(3, 53), xmax = c(47, 97), ymin = 3, ymax = 17,
+  heading = c("GSE169379  |  Single-nucleus context", "TCGA-BLCA  |  Bulk context"),
+  body = c(
+    "25 patients  |  1,765 annotated myeloid nuclei",
+    "407 primary tumours  |  adjusted correlations"
+  )
+)
+
+fig1 <- ggplot() +
+  box_layer(cohort_boxes, "#F4F6F7", palette[["blue"]]) +
+  box_layer(main_boxes, "#EEF5F5", palette[["macrophage"]]) +
+  box_layer(branch_boxes[1, ], "#EEF5F5", palette[["macrophage"]]) +
+  box_layer(branch_boxes[2, ], "#F8F2EE", palette[["warm"]]) +
+  box_layer(context_boxes, "#F4F6F7", palette[["grey"]]) +
+  annotate(
+    "segment", x = 25.5, xend = 25.5, y = 75, yend = 70,
+    colour = palette[["line"]], linewidth = 0.55,
+    arrow = grid::arrow(length = unit(1.5, "mm"), type = "closed")
+  ) +
+  annotate(
+    "segment", x = 74.5, xend = 74.5, y = 75, yend = 70,
+    colour = palette[["line"]], linewidth = 0.55,
+    arrow = grid::arrow(length = unit(1.5, "mm"), type = "closed")
+  ) +
+  annotate(
+    "segment", x = 48, xend = 52, y = 58.5, yend = 58.5,
+    colour = palette[["macrophage"]], linewidth = 0.7,
+    arrow = grid::arrow(length = unit(1.8, "mm"), type = "closed")
+  ) +
+  annotate(
+    "segment", x = 25.5, xend = 25.5, y = 48, yend = 43,
+    colour = palette[["line"]], linewidth = 0.55,
+    arrow = grid::arrow(length = unit(1.5, "mm"), type = "closed")
+  ) +
+  annotate(
+    "text", x = 50, y = 20.5, label = "Auxiliary datasets",
+    family = "Arial", size = 2.7, fontface = "bold", colour = palette[["muted"]]
+  ) +
+  scale_x_continuous(limits = c(0, 100), expand = c(0, 0)) +
+  scale_y_continuous(limits = c(0, 100), expand = c(0, 0)) +
+  coord_cartesian(clip = "off") +
+  theme_void(base_family = "Arial") +
+  theme(plot.margin = margin(5, 6, 5, 6))
+savefig(fig1, 'Fig1', 183, 124)
 
 # Matched tumour-only summaries; counts and exclusion flags are source values.
 pairs<-rd('Figure5_tumour_epithelial_macrophage_pairs.csv')%>%filter(tissue=='Tumor')
