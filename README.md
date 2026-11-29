@@ -2,7 +2,7 @@
 
 Code and figure source data for *Cross-cohort replication of a bladder-cancer macrophage programme and CD44 distribution across tumour compartments*.
 
-## Data sources
+## Current release\n\nThe current reproducibility snapshot is tagged v1.0.3. It includes the revised Supplementary Table S7 multiplicity note and the post hoc leave-one-patient-out sensitivity analysis in Supplementary Table S10.\n\n## Data sources
 
 - Discovery single-cell cohort: [GSE135337](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE135337)
 - Independent single-cell replication cohort: [GSE222315](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE222315)
