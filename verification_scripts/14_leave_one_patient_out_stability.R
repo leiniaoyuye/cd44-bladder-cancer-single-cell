@@ -15,7 +15,6 @@ suppressPackageStartupMessages({
   library(SeuratObject)
   library(Matrix)
   library(edgeR)
-  library(openxlsx)
 })
 
 set.seed(20261028)
@@ -186,15 +185,7 @@ membership_table <- do.call(rbind, lapply(names(programme_sets), function(set_na
   data.frame(programme = set_name, gene = programme_sets[[set_name]], stringsAsFactors = FALSE)
 }))
 
-workbook <- createWorkbook()
-addWorksheet(workbook, "Sensitivity_summary")
-writeData(workbook, "Sensitivity_summary", summary_table)
-addWorksheet(workbook, "Patient_differences")
-writeData(workbook, "Patient_differences", patient_table)
-addWorksheet(workbook, "Gene_membership")
-writeData(workbook, "Gene_membership", membership_table)
-addWorksheet(workbook, "Notes")
-writeData(workbook, "Notes", data.frame(
+analysis_notes <- data.frame(
   item = c("Purpose", "Discovery derivation", "Replication scoring", "Inference", "Confidence interval", "Multiplicity", "Reconstruction boundary"),
   description = c(
     "Post hoc sensitivity analysis of the 30-gene programme to omission of one eligible discovery patient at a time.",
@@ -206,14 +197,12 @@ writeData(workbook, "Notes", data.frame(
     "The analysis uses retained final Seurat objects. It does not reconstruct the unavailable historical end-to-end workflow or missing intermediate analysis records."
   ),
   stringsAsFactors = FALSE
-))
-for (sheet in names(workbook)) {
-  freezePane(workbook, sheet, firstRow = TRUE)
-  setColWidths(workbook, sheet, cols = seq_len(ncol(readWorkbook(workbook, sheet))), widths = "auto")
-}
-saveWorkbook(workbook, file.path(out, "Supplementary_Table_S10.xlsx"), overwrite = TRUE)
+)
 write.csv(summary_table, file.path(out, "loo_sensitivity_summary.csv"), row.names = FALSE)
+write.csv(patient_table, file.path(out, "loo_patient_differences.csv"), row.names = FALSE)
+write.csv(membership_table, file.path(out, "loo_gene_membership.csv"), row.names = FALSE)
+write.csv(analysis_notes, file.path(out, "loo_analysis_notes.csv"), row.names = FALSE)
 
 cat("Five leave-one-patient-out derivations completed.\n")
 print(summary_table)
-cat("\nR and package versions are recorded in loo_sensitivity_sessionInfo.txt.\n")
+cat("\nCSV tables and R session information were written to the output directory.\n")

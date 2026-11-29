@@ -2,7 +2,7 @@
 
 Code and figure source data for *Cross-cohort replication of a bladder-cancer macrophage programme and CD44 distribution across tumour compartments*.
 
-## Current release\n\nThe current reproducibility snapshot is tagged v1.0.4. It includes the revised Supplementary Table S7 multiplicity note and the post hoc leave-one-patient-out sensitivity analysis in Supplementary Table S10.\n\n## Data sources
+## Current release\n\nThe current reproducibility snapshot is tagged v1.0.5. It includes the revised Supplementary Table S7 multiplicity note and the post hoc leave-one-patient-out sensitivity analysis in Supplementary Table S10.\n\n## Data sources
 
 - Discovery single-cell cohort: [GSE135337](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE135337)
 - Independent single-cell replication cohort: [GSE222315](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE222315)
@@ -50,13 +50,14 @@ These commands write PDF, SVG, 600 dpi TIFF and PNG previews. The first script g
 
 For the GSE135337 quality-control audit, extract the eight compressed gene-expression tables into a local directory, set `CD44_RAW_GSE135337` to that directory and run `Rscript verification_scripts/09_reconstruct_GSE135337_QC.R` from the repository root. This requires the R packages `data.table` and `R.utils`. On Windows, use an ASCII input and temporary directory if R cannot read a path containing non-ASCII characters.
 
-A post hoc leave-one-patient-out sensitivity analysis re-derives the discovery programme after omitting each of the five eligible discovery patients in turn, then applies each alternative 30-gene list without reselection to GSE222315. It writes Supplementary Table S10 and a session record. The five alternative gene lists are correlated sensitivity analyses, not five independent validation cohorts.
+A post hoc leave-one-patient-out sensitivity analysis re-derives the discovery programme after omitting each of the five eligible discovery patients in turn, then applies each alternative 30-gene list without reselection to GSE222315. It writes patient-level differences, gene memberships and an R session record. The five alternative gene lists are correlated sensitivity analyses, not five independent validation cohorts.
 
-Run the analysis with the retained-cache directory and write outputs to a local output folder.
+Run the R analysis with the retained-cache directory and write its intermediate tables to a local output folder. Then export the workbook from those CSV files.
 
     Rscript verification_scripts/14_leave_one_patient_out_stability.R /path/to/retained-cache . results/loo_sensitivity_rebuilt
+    python verification_scripts/15_export_supplementary_table_s10.py results/loo_sensitivity_rebuilt
 
-The full locked programme is re-derived before the sensitivity runs and must match the exported gene membership. The script requires SeuratObject, Matrix, edgeR, and openxlsx.
+The full locked programme is re-derived before sensitivity runs and must match the exported gene membership. The R analysis requires SeuratObject, Matrix and edgeR. The workbook export uses openpyxl from requirements.txt.
 
 The saved object-level audit uses the retained final Seurat objects in the `GSE135337/` and `GSE222315/` subdirectories of the study cache. It checks the core patient-blocked pseudobulk analyses, internal-axis scores and the three locked-programme enrichment tests. The output snapshot, log and R session information are in `results/object_level_reconstruction_20261028/`. To rerun that audit when the two retained objects are available, install `SeuratObject`, `Matrix`, `edgeR`, `fgsea` and `msigdbr`, then supply the cache and output directories:
 

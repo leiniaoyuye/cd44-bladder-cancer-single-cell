@@ -1,0 +1,8 @@
+"item","description"
+"Purpose","Post hoc sensitivity analysis of the 30-gene programme to omission of one eligible discovery patient at a time."
+"Discovery derivation","For each of the five omissions, the remaining four eligible patients were used to rerun the patient-blocked edgeR comparison. The original FDR, log2 fold-change, exclusion, and top-30 rules were retained."
+"Replication scoring","Each alternative gene list was applied without reselection to the same GSE222315 object. Per-cell scores were mean log-normalized expression across available genes, including zeros, followed by patient-level median comparisons."
+"Inference","Patients are the inferential units. Leave-one-out lists overlap and are not independent validation cohorts. The analysis assesses selection sensitivity only."
+"Confidence interval","The interval for the median paired difference uses the second and eighth order statistics among nine patients. Its exact distribution-free coverage is 96.09375%."
+"Multiplicity","Paired Wilcoxon P values across the five alternative lists are nominal and are not adjusted across these exploratory derivations."
+"Reconstruction boundary","The analysis uses retained final Seurat objects. It does not reconstruct the unavailable historical end-to-end workflow or missing intermediate analysis records."
